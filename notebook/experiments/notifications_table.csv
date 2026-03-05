@@ -1,0 +1,30 @@
+﻿id,message,condition,categorie,priorite
+S1,"Ralentis, ta vie compte ❤️",is_high_speed == 1,Sécurité,Haute
+S2,Roulez prudemment. La sécurité avant tout ❤️,is_high_speed == 1,Sécurité,Haute
+T1,Découvrez les itinéraires sécurisés pour piétons 🚶,avg_speed_kmh < 5,Type déplacement,Moyenne
+T2,"Vos trajets à vélo, optimisés 🚴",5 <= avg_speed_kmh < 15,Type déplacement,Basse
+T3,Horaires de bus mis à jour 🚌,15 <= avg_speed_kmh < 40,Type déplacement,Basse
+T4,Prêt pour un nouveau trajet en voiture ? 🚗,avg_speed_kmh >= 40,Type déplacement,Basse
+E1,Ça fait un moment… un petit trajet ?,days_inactive >= 3,Engagement,Moyenne
+E2,Vous nous manquez 😢 Reprenez la route avec nous !,days_inactive >= 7,Engagement,Haute
+E3,Tu es malade ? 😢 On ne t’a pas vu depuis plusieurs jours,days_inactive >= 5,Engagement,Moyenne
+E5,On a des nouveautés pour vous ! Venez voir 🚀,engagement_ratio < 0.2,Engagement,Haute
+H1,On remarque une nouvelle routine… Besoin de favoris ?,driving_days >= 3,Habitudes,Basse
+H2,Ajoutez vos destinations préférées ⭐ pour gagner du temps,no_fav_nav == 1,Habitudes,Basse
+H3,Saviez-vous qu’on peut enregistrer vos adresses ?,sessions > 5 and no_fav_nav == 1,Habitudes,Moyenne
+H4,Essayez notre nouveau widget Android 📱,device == 0,Habitudes,Basse
+H5,Activez Waze directement depuis votre écran verrouillé 🍏,device == 1,Habitudes,Basse
+D3,Un an déjà avec vous ! Merci pour votre fidélité 🎊,is_loyal_user == 1,Dates & fidélité,Haute
+D4,Encore un mois ensemble !,monthly_anniversary == 1,Dates & fidélité,Moyenne
+O1,100 trajets accomplis ! Vous êtes un pro du guidage 🎉,is_super_user == 1,Objectifs,Haute
+O2,Parvenez-vous à faire 5 trajets cette semaine ?,True,Objectifs,Moyenne
+O3,C’est un bon début ! Continuez comme ça 👏,is_new_user == 1,Objectifs,Basse
+X1,Découvre des lieux très bien notés autour de toi ! 🌟,is_explorer == 1,Découverte,Moyenne
+X2,Besoin d’une pause ? Voici un restaurant proche de ta position 🍽️,long_drive == 1,Découverte,Basse
+R2,Tu as parcouru plus de 500 km depuis tes débuts ! Impressionnant 🚗,driven_km_drives >= 500,Récompenses,Haute
+C1,Vous manquez quelque chose ! Revenez voir ce qu’il y a de nouveau 🚀,prediction_model == 'churn',Churn,Haute
+C2,On a amélioré votre expérience… Redonnez-nous une chance 💙,prediction_model == 'churn',Churn,Moyenne
+C3,Ce trajet pourrait vous plaire ! Laissez-vous guider 🧭,prediction_model == 'churn',Churn,Moyenne
+C4,Une surprise vous attend 🎁 Connectez-vous pour la découvrir !,prediction_model == 'churn',Churn,Haute
+C5,Besoin d’aide ? On est là pour vous 24/7 🆘,prediction_model == 'churn',Churn,Haute
+C6,Trop longtemps sans rouler ? Redécouvrez nos nouveautés ! 🗺️,prediction_model == 'churn',Churn,Moyenne
