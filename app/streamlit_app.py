@@ -3,18 +3,39 @@ import pandas as pd
 import numpy as np
 import datetime
 import joblib
+from pathlib import Path
+
+APP_DIR = Path(__file__).resolve().parent
+ROOT_DIR = APP_DIR.parent
+
+# Joblib artifacts: notebook often saves to notebook/; prefer models/ for deployment
+_MODEL_DIRS = [ROOT_DIR / "models", ROOT_DIR / "notebook", APP_DIR]
+
+
+def _joblib_path(name: str) -> Path:
+    for d in _MODEL_DIRS:
+        p = d / name
+        if p.is_file():
+            return p
+    searched = ", ".join(str(d / name) for d in _MODEL_DIRS)
+    raise FileNotFoundError(
+        f"Missing {name}. Searched: {searched}. "
+        "Run the export cells in notebook/Waze_final.ipynb (joblib.dump) or copy the "
+        ".joblib files into the project models/ folder."
+    )
+
 
 # --- Load model and preprocessing objects ---
-model = joblib.load("best_brf_model.joblib")
-imputer = joblib.load("imputer.joblib")
-scaler = joblib.load("scaler.joblib")
+model = joblib.load(_joblib_path("best_brf_model.joblib"))
+imputer = joblib.load(_joblib_path("imputer.joblib"))
+scaler = joblib.load(_joblib_path("scaler.joblib"))
 
 # --- Load features for notifications ---
-features_df = pd.read_csv("features.csv")
+features_df = pd.read_csv(ROOT_DIR / "data" / "features.csv")
 notification_features = features_df.columns.tolist()
 
 # --- Load notifications table ---
-notifications = pd.read_csv("notifications_table.csv")
+notifications = pd.read_csv(ROOT_DIR / "notebook" / "experiments" / "notifications_table.csv")
 
 # Page title
 st.markdown("<h1 style='text-align:center; color:#4B8BBE;'>🧠 Prédiction de Churn + Notification personnalisée</h1>", unsafe_allow_html=True)

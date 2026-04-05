@@ -1,0 +1,5 @@
+# Trained classifier (large binary; regenerate with notebook/Waze_final.ipynb)
+**/best_brf_model.joblib
+
+# Optional: raw dataset if you prefer not to version it (uncomment if needed)
+# data/waze_dataset.csv
